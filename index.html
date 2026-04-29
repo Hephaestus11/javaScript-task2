@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bible Verse Design</title>
+    <!-- Preload fonts for when the design is applied -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Base / Plain styling (Before design is applied) */
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        transition: all 0.5s ease;
+        background-color: #f4f4f4;
+        color: #333;
+      }
+
+      .container {
+        text-align: center;
+        max-width: 800px;
+        padding: 40px;
+        border: 1px solid #ccc;
+        background-color: white;
+        transition: all 0.5s ease;
+      }
+
+      .verse {
+        font-size: 1.5rem;
+        line-height: 1.6;
+        margin-bottom: 20px;
+        transition: all 0.5s ease;
+      }
+
+      .reference {
+        font-size: 1.2rem;
+        font-style: italic;
+        margin-bottom: 30px;
+        transition: all 0.5s ease;
+      }
+
+      .buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+      }
+
+      button {
+        padding: 10px 20px;
+        font-size: 1rem;
+        cursor: pointer;
+        border: 1px solid #333;
+        background-color: #eee;
+        transition: all 0.3s ease;
+      }
+
+      button:hover {
+        background-color: #ddd;
+      }
+
+      /* "Designed" styling (Applied when body has .designed class) */
+      body.designed {
+        /* Using the specified background image */
+        background-image: url("Img/pngtree-a-field-of-wheat-image_16724941.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        color: #2c1a12;
+      }
+
+      body.designed .container {
+        background-color: rgba(255, 255, 255, 0.85);
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(8px);
+      }
+
+      body.designed .verse {
+        font-family: "Playfair Display", serif;
+        font-size: 2.5rem;
+        color: #3e2723;
+        font-style: italic;
+        text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+      }
+
+      body.designed .reference {
+        font-family: "Domine", serif;
+        font-size: 1.5rem;
+        color: #5d4037;
+        font-weight: 600;
+      }
+
+      body.designed button {
+        border: none;
+        border-radius: 25px;
+        background-color: #8d6e63;
+        color: white;
+        font-family: "Domine", serif;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        text-transform: uppercase;
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+
+      body.designed button:hover {
+        background-color: #6d4c41;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+      }
+
+      body.designed button:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="verse">
+        "But to all believed him and accepted him, he gave the right to become
+        children of God."
+      </div>
+      <div class="reference">- John 1:12</div>
+
+      <!-- Interactive buttons to toggle design -->
+      <div class="buttons">
+        <button id="addDesignBtn">add Design</button>
+        <button id="removeDesignBtn">remove design</button>
+      </div>
+    </div>
+
+    <script>
+      // Select necessary DOM elements
+      const bodyElement = document.body;
+      const addDesignBtn = document.getElementById("addDesignBtn");
+      const removeDesignBtn = document.getElementById("removeDesignBtn");
+
+      function addDesign() {
+        bodyElement.classList.add("designed");
+      }
+
+      function removeDesign() {
+        bodyElement.classList.remove("designed");
+      }
+
+      // Attach click event listeners to the buttons
+      addDesignBtn.addEventListener("click", addDesign);
+      removeDesignBtn.addEventListener("click", removeDesign);
+    </script>
+  </body>
+</html>
